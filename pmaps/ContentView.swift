@@ -9,13 +9,16 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            Image(systemName: "map.fill")
+                .font(.system(size: 60))
+                .foregroundStyle(.blue)
+
+            Text("Welcome to pmaps")
+                .font(.largeTitle)
+                .fontWeight(.bold)
         }
-        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
