@@ -8,17 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "map.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(.blue)
+    enum AppState { case start, onboarding, home }
+    @State private var appState: AppState = .start
 
-            Text("Welcome to pmaps")
-                .font(.largeTitle)
-                .fontWeight(.bold)
+    var body: some View {
+        switch appState {
+        case .start:
+            StartScreen(onStart: { appState = .onboarding }, onHome: { appState = .home })
+        case .onboarding:
+            OnboardingFlow(onComplete: { appState = .home })
+        case .home:
+            HomeScreen()
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
